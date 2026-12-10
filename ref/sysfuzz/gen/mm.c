@@ -89,20 +89,25 @@ GEN(mprotect) {
     mm_fill(p, 3);
     int n = 3 + (int)below(r, 8);
     for (int i = 0; i < n; i++) {
-        u64 addr = p;
-        u64 len = PICK(r, MM_PAGE, MM_PAGE, 2 * MM_PAGE, 3 * MM_PAGE, 1, 0, 5 * MM_PAGE, (u64)-4096);
+        /* Ranges stay inside the 3-page mapping: a range reaching past it could
+           succeed by merging with whatever neighbour the kernel placed there,
+           which would change memory this case does not own. */
+        u64 off = chance(r, 20) ? MM_PAGE : 0;   /* start at page 0 or page 1 */
+        u64 addr = p + off;
+        u64 maxlen = 3 * MM_PAGE - off;
+        u64 len = PICK(r, MM_PAGE, MM_PAGE, 2 * MM_PAGE, 3 * MM_PAGE, 1, 0);
+        if (len > maxlen) len = maxlen;
         u64 prot = PICK(r, MM_PROT_READ | MM_PROT_WRITE, MM_PROT_READ, 0, MM_PROT_READ | MM_PROT_WRITE | MM_PROT_EXEC,
                         8, (u64)-1, 1ull << 40);
         int bad = chance(r, 6);
         if (bad) addr = (u64)BADPTR;
         else if (chance(r, 15)) addr = p + 1;              /* unaligned: EINVAL */
-        else if (chance(r, 10)) addr = p + MM_PAGE;        /* middle page */
         puts_("mprotect(");
         if (bad) puts_("BAD"); else putd((i64)(addr - p));
         puts_(", "); putu(len); puts_(", "); putx(prot); puts_(") = ");
         i64 got = sc3(NR_mprotect, (i64)addr, (i64)len, (i64)prot);
         putret(got);
-        if (got == 0 && !bad && (prot & MM_PROT_READ) && len) {
+        if (got == 0 && !bad && (prot & MM_PROT_READ) && len && addr != p + 1) {
             /* Reading a page the case made readable is always safe. */
             u64 sum = 0;
             for (u64 a = 0; a < len - (len % MM_PAGE); a += MM_PAGE)

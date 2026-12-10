@@ -1,0 +1,849 @@
+=== seed 620 mprotect 20:52:02
+mprotect: Linux vs Linux, 5/50 identical
+--- c005 run 1
+mprotect(0, 4096, 0x1) = 0  rsum=8
+mprotect(0, 12288, 0x3) = 0  rsum=48
+mprotect(0, 4096, 0x0) = 0
+mprotect(0, 0, 0x1) = 0
+mprotect(BAD, 20480, 0x0) = EINVAL
+mprotect(1, 4096, 0x3) = EINVAL
+mprotect(0, 0, 0x10000000000) = 0
+mprotect(0, 4096, 0x10000000000) = EINVAL
+
+@@incomplete
+--- c005 run 2
+mprotect(0, 4096, 0x1) = 0  rsum=8
+mprotect(0, 12288, 0x3) = 0  rsum=48
+mprotect(0, 4096, 0x0) = 0
+mprotect(0, 0, 0x1) = 0
+mprotect(BAD, 20480, 0x0) = EINVAL
+mprotect(1, 4096, 0x3) = EINVAL
+mprotect(0, 0, 0x10000000000) = 0
+mprotect(0, 4096, 0x10000000000) = EINVAL
+
+@@incomplete
+
+--- c006 run 1
+@@missing
+--- c006 run 2
+@@missing
+
+--- c007 run 1
+@@missing
+--- c007 run 2
+@@missing
+
+FAILED seed=620 gen=mprotect
+=== seed 620 mremap 20:52:08
+mremap: Linux vs Linux, 50/50 identical
+=== seed 620 msync 20:52:14
+msync: Linux vs Linux, 32/50 identical
+--- c032 run 1
+ftruncate = 0
+msync(0, 4096, 0x1) = 0
+msync(0, 0, 0x4) = 0
+msync(0, 8192, 0x0) = 0
+msync(0, 4096, 0x8) = EINVAL
+msync(0, 0, 0x3) = 0
+msync(0, 0, 0x4) = 0
+msync(0, 0, 0x4) = 0
+munmap = 0
+close = 0
+unlink = 0
+--- c032 run 2
+ftruncate = 0
+msync(0, 4096, 0x1) = 0
+msync(0, 0, 0x4) = 0
+msync(0, 8192, 0x0) = 0
+msync(0, 4096, 0x8) = EINVAL
+msync(0, 0, 0x3) = 0
+msync(0, 0, 0x4) = 0
+msync(0, 0, 0x4) = 0
+munmap = 0
+close = 0
+unlink = 
+@@incomplete
+
+--- c033 run 1
+ftruncate = 0
+msync(0, 0, 0x4) = 0
+msync(0, 4096, 0x1) = 0
+msync(BAD, 4096, 0x4) = EINVAL
+munmap = 0
+close = 0
+unlink = 0
+--- c033 run 2
+@@missing
+
+--- c034 run 1
+ftruncate = 0
+msync(BAD, 1, 0x1) = EINVAL
+msync(0, 8192, 0x3) = 0
+msync(0, 4096, 0x1) = 0
+munmap = 0
+close = 0
+unlink = 0
+--- c034 run 2
+@@missing
+
+FAILED seed=620 gen=msync
+=== seed 620 mincore 20:52:20
+mincore: Linux vs Linux, 41/50 identical
+--- c041 run 1
+mincore(len=32768) = 0  vec=0x10x00x10x00x10x00x10x0
+mincore(0, 0, vec) = 0
+mincore(0, 4096, vec) = 0
+mincore(BAD, 4096, vec) = EINVAL
+mincore(0, 4096, vec) = 0
+@@incomplete
+--- c041 run 2
+mincore(len=32768) = 0  vec=0x10x00x10x00x10x00x10x0
+mincore(0, 0, vec) = 0
+mincore(0, 4096, vec) = 0
+mincore(BAD, 4096, vec) = EINVAL
+mincore(0, 4096, vec) = 0
+munmap = 0
+
+--- c042 run 1
+@@missing
+--- c042 run 2
+mincore(len=24576) = 0  vec=0x10x00x10x00x10x0
+mincore(0, 4096, vec) = 0
+mincore(0, 8192, vec) = 0
+mincore(BAD, 0, vec) = EINVAL
+munmap = 0
+
+--- c043 run 1
+@@missing
+--- c043 run 2
+mincore(len=32768) = 0  vec=0x10x00x10x00x10x00x10x0
+mincore(BAD, 1, vec) = EINVAL
+munmap = 0
+
+FAILED seed=620 gen=mincore
+=== seed 620 madvise 20:52:27
+madvise: Linux vs Linux, 45/50 identical
+--- c045 run 1
+madvise(0, 0, 1) = 0
+madvise(0, 4096, 18446744073709551615) = EINVAL
+madvise(0, 18446744073709547520, 99) = EINVAL
+madvise(0, 4096, 1) = 0
+madvise(1, 16384, 4) = EINVAL
+madvise(0, 4096, 3) = 0
+madvise(1, 0, 0) = EINVAL
+madv
+@@incomplete
+--- c045 run 2
+madvise(0, 0, 1) = 0
+madvise(0, 4096, 18446744073709551615) = EINVAL
+madvise(0, 18446744073709547520, 99) = EINVAL
+madvise(0, 4096, 1) = 0
+madvise(1, 16384, 4) = EINVAL
+madvise(0, 4096, 3) = 0
+madvise(1, 0, 0) = EINVAL
+madvise(1, 1, 0) = EINVAL
+madvise(0, 18446744073709547520, 9) = EINVAL
+madvise(1, 16384, 9) = EINVAL
+munmap = 0
+
+--- c046 run 1
+@@missing
+--- c046 run 2
+madvise(0, 4096, 1) = 0
+madvise(1, 0, 4) = EINVAL
+madvise(0, 0, 99) = EINVAL
+madvise(0, 4096, 0) = 0
+madvise(1, 4096, 9) = EINVAL
+madvise(0, 18446744073709547520, 9) = EINVAL
+madvise(0, 12288, 99) = EINVAL
+madvise(0, 4096, 3) = 0
+madvise(BAD, 8192, 3) = EINVAL
+munmap = 0
+
+--- c047 run 1
+@@missing
+--- c047 run 2
+madvise(0, 16384, 99) = EINVAL
+madvise(0, 16384, 1) = EINVAL
+madvise(0, 12288, 3) = 0
+munmap = 0
+
+FAILED seed=620 gen=madvise
+=== seed 620 mlock 20:52:35
+mlock: Linux vs Linux, 41/50 identical
+--- c041 run 1
+mlock(0, 8192) = 0
+mlock(0, 8192) = 0
+mlock(0, 18446744073709547520) = 0
+mlock(0, 0) = 0
+mlock(0, 18446744073709547520) = 0
+munlock = 0
+munmap = 0
+--- c041 run 2
+mlock(0, 8192) = 0
+mlock(0, 8192) = 0
+mlock(0, 18446744073709547520) = 0
+mlock(0, 0) = 0
+mlock(0, 18446744073709547520) 
+@@incomplete
+
+--- c042 run 1
+mlock(0, 1) = 0
+mlock(1, 8192) = 0
+mlock(1, 8192) = 0
+mlock(1, 18446744073709547520) = 0
+mlock(0, 12288) = 0
+munlock = 0
+munmap = 0
+--- c042 run 2
+@@missing
+
+--- c043 run 1
+mlock(0, 8192) = 0
+mlock(0, 1) = 0
+mlock(1, 0) = 0
+mlock(0, 18446744073709547520) = 0
+mlock(0, 12288) = 0
+mlock(0, 12288) = 0
+mlock(0, 4096) = 0
+mlock(BAD, 12288) = ENOMEM
+munlock = 0
+munmap = 0
+--- c043 run 2
+@@missing
+
+FAILED seed=620 gen=mlock
+=== seed 620 munlock 20:52:47
+munlock: Linux vs Linux, 50/50 identical
+=== seed 620 mlock2 20:52:54
+mlock2: Linux vs Linux, 50/50 identical
+=== seed 620 mlockall 20:53:01
+mlockall: Linux vs Linux, 50/50 identical
+=== seed 620 munlockall 20:53:07
+munlockall: Linux vs Linux, 50/50 identical
+=== seed 620 memfd_create 20:53:15
+memfd_create: Linux vs Linux, 48/50 identical
+--- c048 run 1
+memfd_create("a-memfd-name", 0xffffffffffffffff) = EINVAL
+memfd_create("", 0x3) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("BAD", 0x2) = EFAULT
+memfd_create("f", 0x3) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create(
+@@incomplete
+--- c048 run 2
+memfd_create("a-memfd-name", 0xffffffffffffffff) = EINVAL
+memfd_create("", 0x3) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("BAD", 0x2) = EFAULT
+memfd_create("f", 0x3) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create(
+@@incomplete
+
+--- c049 run 1
+@@missing
+--- c049 run 2
+@@missing
+
+FAILED seed=620 gen=memfd_create
+=== seed 2026 mprotect 20:53:21
+mprotect: Linux vs Linux, 12/50 identical
+--- c012 run 1
+
+@@incomplete
+--- c012 run 2
+
+@@incomplete
+
+--- c013 run 1
+@@missing
+--- c013 run 2
+@@missing
+
+--- c014 run 1
+@@missing
+--- c014 run 2
+@@missing
+
+FAILED seed=2026 gen=mprotect
+=== seed 2026 mremap 20:53:28
+mremap: Linux vs Linux, 50/50 identical
+=== seed 2026 msync 20:53:35
+msync: Linux vs Linux, 47/50 identical
+--- c047 run 1
+ftruncate = 0
+msync(0, 4096, 0x0) = 0
+msync(BAD, 4096, 0x2) = EINVAL
+msync(BAD, 4096, 0x4) = EINVAL
+msync(0, 0, 0x2) = 0
+munmap = 0
+@@incomplete
+--- c047 run 2
+ftruncate = 0
+msync(0, 4096, 0x0) = 0
+msync(BAD, 4096, 0x2) = EINVAL
+msync(BAD, 4096, 0x4) = EINVAL
+msync(0, 0, 0x2) = 0
+munmap = 0
+close = 0
+unlink = 0
+
+--- c048 run 1
+@@missing
+--- c048 run 2
+ftruncate = 0
+msync(0, 4096, 0x0) = 0
+msync(0, 1, 0x0) = 0
+msync(0, 4096, 0xffffffffffffffff) = EINVAL
+msync(0, 0, 0x3) = 0
+msync(0, 4096, 0x4) = 0
+msync(0, 1, 0x8) = EINVAL
+munmap = 0
+close = 0
+unlink = 0
+
+--- c049 run 1
+@@missing
+--- c049 run 2
+ftruncate = 0
+msync(0, 4096, 0x8) = EINVAL
+msync(0, 1, 0x3) = 0
+msync(0, 1, 0x1) = 0
+msync(0, 8192, 0x1) = 0
+msync(0, 4096, 0xffffffffffffffff) = EINVAL
+msync(0, 1, 0x0) = 0
+msync(0, 8192, 0xffffffffffffffff) = EINVAL
+msync(0, 4096, 0x2) = 0
+munmap = 0
+close = 0
+unlink = 0
+
+FAILED seed=2026 gen=msync
+=== seed 2026 mincore 20:53:42
+mincore: Linux vs Linux, 43/50 identical
+--- c043 run 1
+mincore(len=28672) = 0  vec=0x10x00x10x00x10x00x1
+min
+@@incomplete
+--- c043 run 2
+mincore(len=2867
+@@incomplete
+
+--- c044 run 1
+@@missing
+--- c044 run 2
+@@missing
+
+--- c045 run 1
+@@missing
+--- c045 run 2
+@@missing
+
+FAILED seed=2026 gen=mincore
+=== seed 2026 madvise 20:53:49
+madvise: Linux vs Linux, 50/50 identical
+=== seed 2026 mlock 20:53:56
+mlock: Linux vs Linux, 41/50 identical
+--- c041 run 1
+mlock(0, 4096) = 0
+mlock(1, 18446744073709547520) = 0
+mlock(0, 0) = 0
+mlock(0
+@@incomplete
+--- c041 run 2
+mlock(0, 4096) = 0
+mlock(1, 18446744073709547520) = 0
+mlock(0, 0) = 0
+mlock(0
+@@incomplete
+
+--- c042 run 1
+@@missing
+--- c042 run 2
+@@missing
+
+--- c043 run 1
+@@missing
+--- c043 run 2
+@@missing
+
+FAILED seed=2026 gen=mlock
+=== seed 2026 munlock 20:54:02
+munlock: Linux vs Linux, 50/50 identical
+=== seed 2026 mlock2 20:54:09
+mlock2: Linux vs Linux, 50/50 identical
+=== seed 2026 mlockall 20:54:15
+mlockall: Linux vs Linux, 35/50 identical
+--- c035 run 1
+mlockall(0xffffffffffffffff) = EINVAL
+  munlockall = 0
+mlockall(0xffffffffffffffff) = EINVAL
+  munlockall = 0
+mlockall(0x3) = 0
+  munlockall = 0
+mlockall(0x1) = 0
+  munlockall = 0
+mlockall(0xffffffffffffffff) = EINVAL
+  munlockall = 0
+mlockall(0x4) = EINVAL
+  munlockall = 0
+munlockall(again) = 0
+--- c035 run 2
+mlockall(0xffffffffffffffff) = EINVAL
+  munlockall = 0
+mlockall(0xffffffffffffffff) = EINVAL
+  munlockall = 0
+mlockall(0x3) = 0
+  munlockall = 0
+mlockall(0x1) = 0
+  munlockall = 0
+mlockall(0xffffffffffffffff) = EINVAL
+  munlockall = 0
+mlockall
+@@incomplete
+
+--- c036 run 1
+mlockall(0x4) = EINVAL
+  munlockall = 0
+mlockall(0x0) = EINVAL
+  munlockall = 0
+mlockall(0x2) = 0
+  munlockall = 0
+mlockall(0x1) = 0
+  munlockall = 0
+mlockall(0x1) = 0
+  munlockall = 0
+munlockall(again) = 0
+--- c036 run 2
+@@missing
+
+--- c037 run 1
+mlockall(0x0) = EINVAL
+  munlockall = 0
+mlockall(0x0) = EINVAL
+  munlockall = 0
+mlockall(0x4) = EINVAL
+  munlockall = 0
+mlockall(0x3) = 0
+  munlockall = 0
+munlockall(again) = 0
+--- c037 run 2
+@@missing
+
+FAILED seed=2026 gen=mlockall
+=== seed 2026 munlockall 20:54:21
+munlockall: Linux vs Linux, 50/50 identical
+=== seed 2026 memfd_create 20:54:30
+memfd_create: Linux vs Linux, 46/50 identical
+--- c046 run 1
+memfd_create("", 0x2) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("a-memfd-name", 0x8) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("BAD", 0x8) = EFAULT
+memfd_create("", 0x3) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("", 0x4) = 3
+  write = EINVAL
+  fstat = 0
+  type=1 size=0
+  close = 0
+memfd_create("", 0x2) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+--- c046 run 2
+memfd_create("", 0x2) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("a-memfd-name", 0x8) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("BAD", 0x8) = EFAULT
+memfd_create("", 0x3) = 3
+  write = 6
+  fstat = 0
+ 
+@@incomplete
+
+--- c047 run 1
+memfd_create("f", 0x4) = 3
+  write = EINVAL
+  fstat = 0
+  type=1 size=0
+  close = 0
+memfd_create("f", 0x4) = 3
+  write = EINVAL
+  fstat = 0
+  type=1 size=0
+  close = 0
+memfd_create("a-memfd-name", 0x8) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("f", 0x4) = 3
+  write = EINVAL
+  fstat = 0
+  type=1 size=0
+  close = 0
+memfd_create("BAD", 0x2) = EFAULT
+memfd_create("BAD", 0x2) = EFAULT
+memfd_create("f", 0x4) = 3
+  write = EINVAL
+  fstat = 0
+  type=1 size=0
+  close = 0
+memfd_create("f", 0x1) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("BAD", 0x4) = EFAULT
+--- c047 run 2
+@@missing
+
+--- c048 run 1
+memfd_create("a-memfd-name", 0x8) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("", 0x1) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("BAD", 0xffffffffffffffff) = EINVAL
+memfd_create("", 0x2) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("", 0x4) = 3
+  write = EINVAL
+  fstat = 0
+  type=1 size=0
+  close = 0
+--- c048 run 2
+@@missing
+
+FAILED seed=2026 gen=memfd_create
+=== seed 48140601 mprotect 20:54:36
+mprotect: Linux vs Linux, 10/50 identical
+--- c010 run 1
+n=7
+i=0
+addr-d=0 len=8192 prot=0x8
+mprotect(0, 8192, 0x8) = 0
+i=1
+addr-d=0 len=0 prot=0x8
+mprotect(0, 0, 0x8) = 0
+i=2
+addr-d=0 len=0 prot=0x1
+mprotect(0, 0, 0x1) = 0
+i=3
+addr-d=0 len=20480 prot=0x1
+
+@@incomplete
+--- c010 run 2
+n=7
+i=0
+addr-d=0 len=8192 prot=0x8
+mprotect(0, 8192, 0x8) = 0
+i=1
+addr-d=0 len=0 prot=0x8
+mprotect(0, 0, 0x8) = 0
+i=2
+addr-d=0 len=0 prot=0x1
+mprotect(0, 0, 0x1) = 0
+i=3
+addr-d=0 len=20480 prot=0x1
+
+@@incomplete
+
+--- c011 run 1
+@@missing
+--- c011 run 2
+@@missing
+
+--- c012 run 1
+@@missing
+--- c012 run 2
+@@missing
+
+FAILED seed=48140601 gen=mprotect
+=== seed 48140601 mremap 20:54:44
+mremap: Linux vs Linux, 49/50 identical
+--- c049 run 1
+mremap(0, 8192, 8192, 0xffffffffffffffff) = EINVAL
+mremap(1, 8192, 0, 0x1) = EINVAL
+mremap(0, 4096, 4096, 0x0) = ok moved=0 keep=1
+mremap(0, 1, 16384, 0x0) = ENOMEM
+mremap(0, 12288, 18446744073709547520, 0xffffffffffffffff) = EINVAL
+mremap(0, 1, 4096, 0x8) = EINVAL
+mremap(0, 12288, 0, 0x8) = EINVAL
+mremap(0, 8192, 8192, 0x5) = ok moved=1 keep=1
+  munmap(moved) = 
+@@incomplete
+--- c049 run 2
+mremap(0, 8192, 8192, 0xffffffffffffffff) = EINVAL
+mremap(1, 8192, 0, 0x1) = EINVAL
+mremap(0, 4096, 4096, 0x0) = ok moved=0 keep=1
+mremap(0, 1, 16384, 0x0) = ENOMEM
+mremap(0, 12288, 18446744073709547520, 0xffffffffffffffff) = EINVAL
+mremap(0, 1, 4096, 0x8) = EINVAL
+mremap(0, 12288, 0, 0x8) = EINVAL
+mremap(0, 8192, 8192, 0x5) = ok moved=1 keep=1
+  munmap(moved) = 0
+munmap = 0
+
+FAILED seed=48140601 gen=mremap
+=== seed 48140601 msync 20:54:50
+msync: Linux vs Linux, 50/50 identical
+=== seed 48140601 mincore 20:54:58
+mincore: Linux vs Linux, 42/50 identical
+--- c042 run 1
+@@missing
+--- c042 run 2
+@@missing
+
+--- c043 run 1
+@@missing
+--- c043 run 2
+@@missing
+
+--- c044 run 1
+@@missing
+--- c044 run 2
+@@missing
+
+FAILED seed=48140601 gen=mincore
+=== seed 48140601 madvise 20:55:05
+madvise: Linux vs Linux, 38/50 identical
+--- c038 run 1
+madvise(0, 1, 99) = EINVAL
+madvise(0, 18446744073709547520, 0) = EINVAL
+madvise(0, 18446744073709547520, 9) = EINVAL
+madvise(BAD, 8192, 0) = EINVAL
+madvise(1, 16384, 0) = EINVAL
+madvise(1, 16384, 9) = EINVAL
+madvise(0, 8192, 8) = 0
+mad
+@@incomplete
+--- c038 run 2
+madvise(0, 1, 99) = EINVAL
+madvise(0, 18446744073709547520, 0) = EINVAL
+madvise(0, 18446744073709547520, 9) = EINVAL
+madvise(BAD, 8192, 0) = EINVAL
+madvise(1, 16384, 0) = EINVAL
+madvise(1, 16384, 9) = EINVAL
+madvise(0, 8192, 8) = 0
+madvise(1, 8192, 9) = EINVAL
+madvise(1, 4096, 9) = EINVAL
+munmap = 0
+
+--- c039 run 1
+@@missing
+--- c039 run 2
+madvise(BAD, 1, 1) = EINVAL
+madvise(0, 8192, 8) = 0
+madvise(1, 12288, 3) = EINVAL
+madvise(0, 16384, 3) = 0
+munmap = 0
+
+--- c040 run 1
+@@missing
+--- c040 run 2
+madvise(0, 4096, 4) = 0  zero=1
+madvise(0, 0, 3) = 0
+madvise(0, 1, 2) = 0
+madvise(0, 18446744073709547520, 2) = EINVAL
+madvise(0, 0, 1) = 0
+madvise(0, 1, 4) = 0  zero=1
+madvise(0, 1, 4) = 0  zero=1
+madvise(0, 16384, 18446744073709551615) = EINVAL
+madvise(0, 8192, 0) = 0
+munmap = 0
+
+FAILED seed=48140601 gen=madvise
+=== seed 48140601 mlock 20:55:14
+mlock: Linux vs Linux, 44/50 identical
+--- c044 run 1
+mlock(0, 4096) = 0
+mlock(1, 18446744073709547520) = 0
+mlock(BAD, 0) = ENOMEM
+mlock(0, 18446744073709547520) = 0
+mlock(0, 0) = 0
+mlock(0, 8192) = 0
+mlock(0, 0) = 0
+mlock(1, 8192) = 0
+munlock = 0
+munmap = 0
+--- c044 run 2
+mlock(0, 4096) = 0
+mlock(1, 18446744073709547520) = 0
+mlock(BAD, 0) = ENOMEM
+mlock(0, 18446744
+@@incomplete
+
+--- c045 run 1
+mlock(0, 1) = 0
+mlock(0, 4096) = 0
+mlock(0, 1) = 0
+mlock(0, 0) = 0
+mlock(0, 18446744073709547520) = 0
+mlock(0, 4096) = 0
+munlock = 0
+munmap = 0
+--- c045 run 2
+@@missing
+
+--- c046 run 1
+mlock(0, 12288) = 0
+mlock(BAD, 8192) = ENOMEM
+mlock(1, 1) = 0
+mlock(0, 12288) = 0
+mlock(0, 4096) = 0
+mlock(0, 8192) = 0
+munlock = 0
+munmap = 0
+--- c046 run 2
+@@missing
+
+FAILED seed=48140601 gen=mlock
+=== seed 48140601 munlock 20:55:22
+munlock: Linux vs Linux, 48/50 identical
+--- c048 run 1
+@@missing
+--- c048 run 2
+@@missing
+
+--- c049 run 1
+@@missing
+--- c049 run 2
+@@missing
+
+FAILED seed=48140601 gen=munlock
+=== seed 48140601 mlock2 20:55:31
+mlock2: Linux vs Linux, 50/50 identical
+=== seed 48140601 mlockall 20:55:39
+mlockall: Linux vs Linux, 34/50 identical
+--- c034 run 1
+mlockall(0x1) = 0
+  munlockall = 0
+mlockall(0x2) = 0
+  m
+@@incomplete
+--- c034 run 2
+mlockall(0x1) = 0
+  munlockall = 0
+mlockall(0x2) = 0
+  munlockall = 0
+munlockall(again) = 0
+
+--- c035 run 1
+@@missing
+--- c035 run 2
+mlockall(0x3) = 0
+  munlockall = 0
+mlockall(0x0) = EINVAL
+  munlockall = 0
+mlockall(0x2) = 0
+  munlockall = 0
+mlockall(0x3) = 0
+  munlockall = 0
+mlockall(0xffffffffffffffff) = EINVAL
+  munlockall = 0
+mlockall(0x4) = EINVAL
+  munlockall = 0
+munlockall(again) = 0
+
+--- c036 run 1
+@@missing
+--- c036 run 2
+mlockall(0x0) = EINVAL
+  munlockall = 0
+mlockall(0x2) = 0
+  munlockall = 0
+mlockall(0x3) = 0
+  munlockall = 0
+mlockall(0x1) = 0
+  munlockall = 0
+mlockall(0x0) = EINVAL
+  munlockall = 0
+munlockall(again) = 0
+
+FAILED seed=48140601 gen=mlockall
+=== seed 48140601 munlockall 20:55:49
+munlockall: Linux vs Linux, 50/50 identical
+=== seed 48140601 memfd_create 20:56:00
+memfd_create: Linux vs Linux, 49/50 identical
+--- c049 run 1
+memfd_create("", 0x2) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("", 0x3) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("BAD", 0x8) = EFAULT
+memfd_create("BAD", 0x1) = EFAULT
+memfd_create("f", 0x1) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("f", 0xffffffffffffffff) = EINVAL
+--- c049 run 2
+memfd_create("", 0x2) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("", 0x3) = 3
+  write = 6
+  fstat = 0
+  type=1 size=6
+  close = 0
+memfd_create("BAD", 0x8) = EFAULT
+memfd_create("BAD", 0x1) = EFAULT
+memfd_create("f", 0x1) = 3
+  write = 6
+  fstat = 0
+  type=1 size=
+@@incomplete
+
+FAILED seed=48140601 gen=memfd_create
+=== ALL DONE 20:56:08
