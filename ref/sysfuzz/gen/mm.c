@@ -130,7 +130,7 @@ GEN(mremap) {
         puts_("mremap(");
         if (bad) puts_("BAD"); else putd((i64)(old - p));
         puts_(", "); putu(len); puts_(", "); putu(new_size); puts_(", "); putx(fl); puts_(") = ");
-        i64 got = sc3(MM_NR_mremap, (i64)old, (i64)len, (i64)new_size, (i64)fl);
+        i64 got = sc4(MM_NR_mremap, (i64)old, (i64)len, (i64)new_size, (i64)fl);
         if (bad) old = p;
         if (got < 0 && got > -4096) { putret(got); putc_('\n'); continue; }
         if (got == 0) { puts_("0"); putc_('\n'); continue; }
@@ -153,8 +153,12 @@ GEN(msync) {
     /* A file under /scratch, mapped shared, written, then synced in every way. */
     i64 fd = sc4(NR_openat, AT_FDCWD, "/scratch/msf", O_CREAT | O_RDWR | O_TRUNC, 0600);
     if (fd < 0) { show("openat", fd); return; }
-    u64 p = (u64)sc6(NR_mmap, 0, MM_PAGE, MM_PROT_READ | MM_PROT_WRITE, MM_MAP_SHARED, fd, 0);
-    if (p < 0 && p > -4096) { show("mmap", p); sc1(NR_close, fd); return; }
+    /* Grow the file to the mapping size first: a write past EOF in a shared
+       mapping is a SIGBUS on Linux, so the bytes must exist before we touch them. */
+    show("ftruncate", sc2(77, fd, MM_PAGE));
+    i64 mp = sc6(NR_mmap, 0, MM_PAGE, MM_PROT_READ | MM_PROT_WRITE, MM_MAP_SHARED, fd, 0);
+    if (mp < 0 && mp > -4096) { show("mmap", mp); sc1(NR_close, fd); return; }
+    u64 p = (u64)mp;
     mm_fill(p, 1);
     int n = 3 + (int)below(r, 6);
     for (int i = 0; i < n; i++) {
@@ -222,7 +226,7 @@ GEN(madvise) {
         puts_("madvise(");
         if (bad) puts_("BAD"); else putd((i64)(addr - p));
         puts_(", "); putu(len); puts_(", "); putu(adv); puts_(") = ");
-        i64 got = sc2(MM_NR_madvise, (i64)addr, (i64)len, (i64)adv);
+        i64 got = sc3(MM_NR_madvise, (i64)addr, (i64)len, (i64)adv);
         putret(got);
         /* On a private anonymous mapping DONTNEED zeroes whole pages: a
            deterministic effect worth printing. Only when the whole range is
@@ -248,7 +252,8 @@ static void mm_lock(rng_t *r, int two) {
     int n = 3 + (int)below(r, 6);
     for (int i = 0; i < n; i++) {
         u64 addr = p;
-        u64 len = PICK(r, MM_PAGE, np * MM_PAGE, 1, 0, 2 * MM_PAGE, (u64)-4096);
+        u64 opts[6] = { MM_PAGE, np * MM_PAGE, 1, 0, 2 * MM_PAGE, (u64)-4096 };
+        u64 len = pick(r, opts, 6);
         int bad = chance(r, 6);
         if (bad) addr = (u64)BADPTR;
         else if (chance(r, 12)) addr = p + 1;
