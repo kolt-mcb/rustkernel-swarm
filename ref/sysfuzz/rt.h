@@ -36,6 +36,10 @@ enum {
     NR_getppid = 110, NR_umask = 95, NR_gettid = 186, NR_getdents64 = 217, NR_clock_gettime = 228,
     NR_exit_group = 231, NR_openat = 257, NR_mkdirat = 258, NR_newfstatat = 262, NR_dup3 = 292, NR_pipe2 = 293,
     NR_getrandom = 318, NR_sched_yield = 24,
+    /* task 624: futexes and thread-local storage */
+    NR_modify_ldt = 154, NR_futex = 202, NR_set_thread_area = 205, NR_get_thread_area = 211,
+    NR_restart_syscall = 219, NR_membarrier = 324, NR_rseq = 334, NR_futex_waitv = 449,
+    NR_futex_wake = 454, NR_futex_wait = 455, NR_futex_requeue = 456,
 };
 
 /* ---- output: line-buffered writes to fd 1 ---- */
@@ -80,7 +84,7 @@ static const char *errname(i64 e) {
         [21] = "EISDIR", [22] = "EINVAL", [23] = "ENFILE", [24] = "EMFILE", [25] = "ENOTTY", [27] = "EFBIG",
         [28] = "ENOSPC", [29] = "ESPIPE", [30] = "EROFS", [31] = "EMLINK", [32] = "EPIPE", [34] = "ERANGE",
         [36] = "ENAMETOOLONG", [38] = "ENOSYS", [39] = "ENOTEMPTY", [40] = "ELOOP", [75] = "EOVERFLOW",
-        [95] = "EOPNOTSUPP",
+        [95] = "EOPNOTSUPP", [110] = "ETIMEDOUT",
     };
     if (e > 0 && e < (i64)(sizeof names / sizeof names[0]) && names[e]) return names[e];
     return 0;
