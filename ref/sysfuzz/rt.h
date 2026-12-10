@@ -36,6 +36,12 @@ enum {
     NR_getppid = 110, NR_umask = 95, NR_gettid = 186, NR_getdents64 = 217, NR_clock_gettime = 228,
     NR_exit_group = 231, NR_openat = 257, NR_mkdirat = 258, NR_newfstatat = 262, NR_dup3 = 292, NR_pipe2 = 293,
     NR_getrandom = 318, NR_sched_yield = 24,
+    /* task 621: NUMA, protection keys and cross-process memory */
+    NR_remap_file_pages = 216, NR_mbind = 237, NR_set_mempolicy = 238, NR_get_mempolicy = 239,
+    NR_migrate_pages = 256, NR_move_pages = 279, NR_process_vm_readv = 310, NR_process_vm_writev = 311,
+    NR_userfaultfd = 323, NR_pkey_mprotect = 329, NR_pkey_alloc = 330, NR_pkey_free = 331,
+    NR_process_madvise = 440, NR_memfd_secret = 447, NR_process_mrelease = 448,
+    NR_set_mempolicy_home_node = 450, NR_cachestat = 451, NR_mseal = 462,
 };
 
 /* ---- output: line-buffered writes to fd 1 ---- */
