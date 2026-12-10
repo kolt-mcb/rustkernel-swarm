@@ -272,7 +272,7 @@ static void mm_lock(rng_t *r, int two) {
             putret(sc3(MM_NR_mlock2, (i64)addr, (i64)len, (i64)fl));
         } else {
             puts_(") = ");
-            putret(sc1(MM_NR_mlock, (i64)addr));
+            putret(sc2(MM_NR_mlock, (i64)addr, (i64)len));
         }
         putc_('\n');
     }
@@ -297,7 +297,7 @@ GEN(munlock) {
         puts_("munlock(");
         if (bad) puts_("BAD"); else putd((i64)(addr - p));
         puts_(", "); putu(len); puts_(") = ");
-        putret(sc1(MM_NR_munlock, (i64)addr));
+        putret(sc2(MM_NR_munlock, (i64)addr, (i64)len));
         putc_('\n');
     }
     show("munmap", sc2(NR_munmap, (i64)p, 2 * MM_PAGE));
