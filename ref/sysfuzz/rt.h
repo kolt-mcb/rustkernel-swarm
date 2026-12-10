@@ -36,6 +36,8 @@ enum {
     NR_getppid = 110, NR_umask = 95, NR_gettid = 186, NR_getdents64 = 217, NR_clock_gettime = 228,
     NR_exit_group = 231, NR_openat = 257, NR_mkdirat = 258, NR_newfstatat = 262, NR_dup3 = 292, NR_pipe2 = 293,
     NR_getrandom = 318, NR_sched_yield = 24,
+    NR_ioctl = 16, NR_readahead = 187, NR_fadvise64 = 221, NR_sync_file_range = 277, NR_splice = 275,
+    NR_tee = 276, NR_vmsplice = 278, NR_fallocate = 285, NR_name_to_handle_at = 303, NR_open_by_handle_at = 304,
 };
 
 /* ---- output: line-buffered writes to fd 1 ---- */
