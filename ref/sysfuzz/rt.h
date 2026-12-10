@@ -36,6 +36,12 @@ enum {
     NR_getppid = 110, NR_umask = 95, NR_gettid = 186, NR_getdents64 = 217, NR_clock_gettime = 228,
     NR_exit_group = 231, NR_openat = 257, NR_mkdirat = 258, NR_newfstatat = 262, NR_dup3 = 292, NR_pipe2 = 293,
     NR_getrandom = 318, NR_sched_yield = 24,
+    /* task 626: credentials, sessions and limits */
+    NR_getrlimit = 97, NR_getrusage = 98, NR_setuid = 105, NR_setgid = 106, NR_setpgid = 109,
+    NR_getpgrp = 111, NR_setsid = 112, NR_setreuid = 113, NR_setregid = 114, NR_getgroups = 115,
+    NR_setgroups = 116, NR_setresuid = 117, NR_getresuid = 118, NR_setresgid = 119, NR_getresgid = 120,
+    NR_getpgid = 121, NR_setfsuid = 122, NR_setfsgid = 123, NR_getsid = 124, NR_setrlimit = 160,
+    NR_prlimit64 = 302,
 };
 
 /* ---- output: line-buffered writes to fd 1 ---- */
