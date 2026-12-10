@@ -28,20 +28,40 @@
 #define SIG_DFLH ((void *)0)
 
 /* The one real handler any generator installs. Most generators point
- * SIGUSR1 at this (a caught signal makes rt_sigsuspend/pause-style waits
- * return -EINTR instead of hanging); the rt_sigreturn generator uses
- * sret, which never returns normally. */
+ * SIGUSR1 at this (a caught signal makes rt_sigsuspend-style waits return
+ * -EINTR instead of hanging); the rt_sigreturn generator uses sret, which
+ * performs the return itself. */
 static void sigh(int s) { (void)s; }
-static void sret(int s) { (void)s; sc1(NR_rt_sigreturn, 0); }
-
-static void setsig(int sig, void *h) {
-    /* struct kernel_sigaction { void *handler; u64 flags; u64 restorer; u64 mask; } */
-    static u64 sa[16];
-    sa[0] = (u64)(size_t)h; sa[1] = 0; sa[2] = 0; sa[3] = 0;
-    sc3(NR_rt_sigaction, sig, sa, 0);
+static void sret(int s) {
+    (void)s;
+    /* rt_sigreturn reads the signal frame at rsp-8; the kernel's restorer
+     * trampoline is reached with rsp popped by 8 (the handler's ret), so a
+     * handler that calls rt_sigreturn directly has to mimic that pop. */
+    __asm__ __volatile__("add $8, %%rsp\n\t"
+                         "mov $15, %%rax\n\t" /* 15 = NR_rt_sigreturn */
+                         "syscall"
+                         ::: "rax", "memory");
 }
 
-static void setmask(int how, u64 m) { sc3(NR_rt_sigprocmask, how, &m, 0); }
+/* The signal return trampoline. The check image's reference kernel wedges
+ * the process when a handler without a restorer is delivered to, so every
+ * handler this file installs carries SA_RESTORER + this restorer. */
+static void restorer(void) { sc1(NR_rt_sigreturn, 0); }
+
+static void setsig(int sig, void *h) {
+    /* struct kernel_sigaction { void *handler; u64 flags; u64 restorer; u64 mask; };
+     * rt_sigaction takes a 4th argument, sigsetsize, and this kernel rejects
+     * the call with EINVAL unless it is exactly 8. */
+    static u64 sa[16];
+    sa[0] = (u64)(size_t)h;
+    sa[1] = 0x04000000ull; /* SA_RESTORER */
+    sa[2] = (u64)(size_t)restorer;
+    sa[3] = 0;
+    sc4(NR_rt_sigaction, sig, sa, 0, 8);
+}
+
+/* rt_sigprocmask likewise wants sigsetsize=8 in the 4th register. */
+static void setmask(int how, u64 m) { sc4(NR_rt_sigprocmask, how, &m, 0, 8); }
 
 /* A zeroed siginfo_t buffer, and a queue-to-self helper. */
 static u8 qinfo[128];
@@ -60,13 +80,17 @@ GEN(rt_sigaction) {
         memset_(sa, 0, sizeof sa);
         memset_(old, 0xee, sizeof old);
         sa[0] = (u64)(size_t)(chance(r, 50) ? sigh : SIG_IGN);
-        sa[1] = PICK(r, 0, 0x04000000ull /* SA_RESTART */, 0x10000000ull /* SA_ONSTACK */, 0x40000000ull);
+        /* No SA_RESTORER here on purpose: a delivered handler must be able
+         * to return, and this pick never carries the restorer bit. */
+        sa[1] = PICK(r, 0, 0x10000000ull /* SA_RESTART */, 0x08000000ull /* SA_ONSTACK */,
+                     0x80000000ull /* SA_RESETHAND */, 4ull /* SA_SIGINFO */);
+        sa[2] = 0;
         int badact = chance(r, 8), badold = chance(r, 8);
         puts_("rt_sigaction(sig="); putd(sig); puts_(", flags="); putx(sa[1]);
         puts_(badact ? ", BAD) = " : badold ? ", BADold) = " : ") = ");
-        putret(badact ? sc3(NR_rt_sigaction, sig, BADPTR, badold ? BADPTR : old)
-              : badold ? sc3(NR_rt_sigaction, sig, sa, BADPTR)
-              : sc3(NR_rt_sigaction, sig, sa, old));
+        putret(badact ? sc4(NR_rt_sigaction, sig, BADPTR, badold ? BADPTR : old, 8)
+              : badold ? sc4(NR_rt_sigaction, sig, sa, BADPTR, 8)
+              : sc4(NR_rt_sigaction, sig, sa, old, 8));
         putc_('\n');
     }
     /* leave the fixture signals alone for the next generators */
@@ -86,9 +110,14 @@ GEN(rt_sigprocmask) {
         u64 m = MASKS[below(r, sizeof MASKS / sizeof MASKS[0])];
         int how = HOWS[below(r, sizeof HOWS / sizeof HOWS[0])];
         int bad = chance(r, 8);
+        int nullset = !bad && chance(r, 15); /* this kernel answers 0 for an
+                                              * invalid how when set is NULL;
+                                              * printed as-is either way */
         puts_("rt_sigprocmask(how="); putd(how); puts_(", mask="); putx(m);
-        puts_(bad ? ", BAD) = " : ") = ");
-        putret(bad ? sc3(NR_rt_sigprocmask, how, BADPTR, &old) : sc3(NR_rt_sigprocmask, how, &m, &old));
+        puts_(bad ? ", BAD) = " : nullset ? ", NULL) = " : ") = ");
+        putret(bad ? sc4(NR_rt_sigprocmask, how, BADPTR, &old, 8)
+              : nullset ? sc4(NR_rt_sigprocmask, how, 0, &old, 8)
+              : sc4(NR_rt_sigprocmask, how, &m, &old, 8));
         puts_(" old="); putx(old); putc_('\n');
     }
     setmask(SIG_SETMASK, 0); /* never leave anything blocked behind */
@@ -100,7 +129,7 @@ GEN(rt_sigpending) {
         static u64 old;
         old = 0;
         int bad = chance(r, 8);
-        puts_("rt_sigpending(BAD) = ");
+        puts_(bad ? "rt_sigpending(BAD) = " : "rt_sigpending(set, 8) = ");
         putret(bad ? sc2(NR_rt_sigpending, BADPTR, 8) : sc2(NR_rt_sigpending, &old, 8));
         if (!bad) { puts_(" mask="); putx(old); }
         putc_('\n');
@@ -198,10 +227,11 @@ GEN(rt_sigreturn) {
     setsig(SIG_SET, sret); /* the handler itself calls rt_sigreturn */
     setmask(SIG_BLOCK, SIGMASK(SIG_SET));
     show("queue SIGUSR1", queue_self(pid, SIG_SET));
-    /* the handler runs inside rt_sigsuspend's frame; its rt_sigreturn
-     * restores the interrupted context, so this returns -EINTR. That is
-     * the only safe way to exercise rt_sigreturn: called outside a real
-     * signal frame it faults the process instead of answering. */
+    /* the handler runs inside rt_sigsuspend's frame and performs
+     * rt_sigreturn itself, restoring the interrupted context, so this
+     * returns -EINTR. That is the only safe way to exercise rt_sigreturn
+     * from generator code: called with the wrong stack convention it
+     * restores a bogus frame instead of answering. */
     static u64 unblock_set;
     unblock_set = 0;
     puts_("rt_sigsuspend-with-rt_sigreturn-handler = ");

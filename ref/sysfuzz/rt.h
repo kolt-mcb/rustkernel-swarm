@@ -38,6 +38,7 @@ enum {
     NR_getrandom = 318, NR_sched_yield = 24,
     NR_rt_sigaction = 13, NR_rt_sigprocmask = 14, NR_rt_sigreturn = 15, NR_rt_sigpending = 127,
     NR_rt_sigtimedwait = 128, NR_rt_sigqueueinfo = 129, NR_rt_sigsuspend = 130, NR_sigaltstack = 131,
+    NR_rt_tgsigqueueinfo = 297,
     NR_kill = 62, NR_tkill = 200, NR_tgkill = 234, NR_pause = 34, NR_alarm = 37,
 };
 
